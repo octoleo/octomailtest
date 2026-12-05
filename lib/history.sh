@@ -117,7 +117,7 @@ _omt_history_record() (
 	local parent="${directory%/*}" lock="${directory}.lock" stage='' backup='' number timestamp state run file
 	mkdir "$lock" 2>/dev/null || { omt_history_error 'This alias history is locked by another run; serialize runs for the same alias.'; return 1; }
 	# Invoked through the EXIT trap; preserve the previous history if restoration fails.
-	# shellcheck disable=SC2317
+	# shellcheck disable=SC2317,SC2329
 	cleanup() {
 		if [[ -n "$backup" && -d "$backup" && ! -e "$directory" ]]; then
 			mv "$backup" "$directory" 2>/dev/null || {
