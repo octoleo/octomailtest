@@ -14,6 +14,24 @@ It can be run:
 
 ---
 
+## Ubuntu packages
+
+The [OctoLeo package feed](https://get.vastdevelopmentmethod.com/assets/install.html?owner=octoleo)
+serves stable releases for Ubuntu 24.04 (Noble) and 26.04 (Resolute) on AMD64.
+From a trusted checkout, run the feed setup once. It verifies the registry key
+against [.github/vdm-apt-fingerprint](.github/vdm-apt-fingerprint) and configures APT's `Signed-By` keyring.
+
+```bash
+sudo bash scripts/configure-vdm-apt.sh
+sudo apt update
+apt-cache policy octomailtest
+sudo apt install octomailtest
+sudo apt install --only-upgrade octomailtest
+sudo apt remove octomailtest
+```
+
+The installed commands are `octomailtest-mail` and `octomailtest-imap`.
+
 ## What it does
 
 OctoMailTest performs:
