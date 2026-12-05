@@ -921,7 +921,7 @@ run_smtp_endpoint() {
 		"${SMTP_OPENSSL_ARGS[@]}" \
 		-tls1 \
 		< /dev/null 2>&1 \
-	| grep -qi "Protocol  *: TLSv1"; then
+	| grep -i "Protocol  *: TLSv1" >/dev/null; then
 		echo "TLS 1.0 supported"
 	else
 		echo "TLS 1.0 not supported"
@@ -935,7 +935,7 @@ run_smtp_endpoint() {
 		"${SMTP_OPENSSL_ARGS[@]}" \
 		-tls1_1 \
 		< /dev/null 2>&1 \
-	| grep -qi "Protocol  *: TLSv1.1"; then
+	| grep -i "Protocol  *: TLSv1.1" >/dev/null; then
 		echo "TLS 1.1 supported"
 	else
 		echo "TLS 1.1 not supported"
@@ -949,7 +949,7 @@ run_smtp_endpoint() {
 		"${SMTP_OPENSSL_ARGS[@]}" \
 		-tls1_2 \
 		< /dev/null 2>&1 \
-	| grep -Eqi "Protocol *: TLSv1\.(2|3)"; then
+	| grep -Ei "Protocol *: TLSv1\.(2|3)" >/dev/null; then
 		echo "✅ OK (Modern TLS accepted)"
 	else
 		fail "TLS1.2 handshake failed"
@@ -963,7 +963,7 @@ run_smtp_endpoint() {
 		"${SMTP_OPENSSL_ARGS[@]}" \
 		-tls1_3 \
 		< /dev/null 2>&1 \
-	| grep -qiE "Protocol *: TLSv1\.3"; then
+	| grep -Ei "Protocol *: TLSv1\.3" >/dev/null; then
 		echo "✅ TLS 1.3 supported (optimal)"
 	else
 		echo "TLS 1.3 not supported (TLS 1.2 is acceptable)"

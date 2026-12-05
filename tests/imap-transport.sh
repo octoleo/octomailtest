@@ -92,7 +92,7 @@ run_case() {
 	mkdir "$TEMP/$name"
 	: > "$OMT_IMAP_CALLS"
 	set +e
-	(cd "$TEMP/$name" && bash "$ROOT/src/imap" "$@") > "$TEMP/$name.log" 2>&1
+	(cd "$TEMP/$name" && bash "${OCTOMAILTEST_TEST_IMAP:-$ROOT/src/imap}" "$@") > "$TEMP/$name.log" 2>&1
 	actual_rc=$?
 	set -e
 	[[ "$actual_rc" == "$expected_rc" ]] || { cat "$TEMP/$name.log" >&2; fail "$name: expected exit $expected_rc, got $actual_rc"; }
@@ -175,7 +175,7 @@ bash "$TEMP/standalone/imap" --help > "$TEMP/help.log"
 contains "$TEMP/help.log" '--imaps-port'
 for value in bad -1 65536; do
 	: > "$OMT_IMAP_CALLS"
-	if bash "$ROOT/src/imap" --imaps-port "$value" > "$TEMP/invalid.log" 2>&1; then fail 'accepted invalid port'; fi
+	if bash "${OCTOMAILTEST_TEST_IMAP:-$ROOT/src/imap}" --imaps-port "$value" > "$TEMP/invalid.log" 2>&1; then fail 'accepted invalid port'; fi
 	[[ ! -s "$OMT_IMAP_CALLS" ]] || fail 'invalid port reached server commands'
 done
 printf '%s\n' 'Offline IMAP paired-port transport and outcome tests passed (no live server validation).'

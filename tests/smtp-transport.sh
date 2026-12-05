@@ -124,7 +124,7 @@ run_case() {
   : > "$OMT_VIOLATIONS"
   rm -f "$OMT_COMMANDS".*.cert-first
   set +e
-  bash "$ROOT/src/mail" "$@" > "$TEMP/$name.log" 2>&1
+  bash "${OCTOMAILTEST_TEST_MAIL:-$ROOT/src/mail}" "$@" > "$TEMP/$name.log" 2>&1
   actual_rc=$?
   set -e
   [[ "$actual_rc" == "$expected_rc" ]] || { cat "$TEMP/$name.log" >&2; fail "$name: expected exit $expected_rc, got $actual_rc"; }
@@ -321,7 +321,7 @@ for option in '--smtp-tls-mode implicit' '--smtp-starttls-port 587' '--smtps-por
   : > "$OMT_COMMANDS"
   # Intentional splitting: each fixture is one or two fixed arguments.
   # shellcheck disable=SC2086
-  if bash "$ROOT/src/mail" $option > "$TEMP/rejected.log" 2>&1; then fail "accepted invalid option: $option"; fi
+  if bash "${OCTOMAILTEST_TEST_MAIL:-$ROOT/src/mail}" $option > "$TEMP/rejected.log" 2>&1; then fail "accepted invalid option: $option"; fi
   [[ ! -s "$OMT_COMMANDS" ]] || fail 'invalid options reached diagnostics'
 done
 printf '%s\n' 'Offline mail transport and DNSBL configuration tests passed (no live server validation).'
